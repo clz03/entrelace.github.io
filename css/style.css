@@ -1,0 +1,220 @@
+/* Um Velho no Oeste — Programação
+   Todas as medidas seguem o PSD (1560 px de largura).
+   --u = 1 pixel do PSD, convertido para a largura da tela. */
+
+@font-face { font-family: "Rye"; src: url("../fonts/rye-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("../fonts/crimsonpro-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("../fonts/crimsonpro-mediumitalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("../fonts/crimsonpro-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Crimson Pro"; src: url("../fonts/crimsonpro-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  --largura: min(100vw, 480px);
+  --u: calc(var(--largura) / 1560);
+  --tinta: #270906;
+  --ocre: #ab6e0e;
+  --linha: #aa4927;
+  /* Aumento das fontes em relação ao PSD (1 = tamanho original) */
+  --f: 1.3;      /* agradecimentos */
+  --fp: 1.43;    /* textos dentro do papel (+10%) */
+  --fb: 1.495;   /* títulos dos botões (+15%) */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: #2a180e;
+}
+
+body {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 500;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pagina {
+  position: relative;
+  width: var(--largura);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #efe2c6 url("../img/fundo.webp") repeat-y center top / 100% calc(var(--u) * 2400);
+  box-shadow: 0 0 40px rgba(0, 0, 0, .5);
+}
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  position: relative;
+  height: calc(var(--u) * 978);
+}
+.topo img {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: calc(var(--u) * 1320);
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- Blocos (acordeão) ---------- */
+.programacao { position: relative; z-index: 1; }
+
+.bloco + .bloco { margin-top: calc(var(--u) * 39); }
+.bloco { scroll-margin-top: calc(var(--u) * 30); }
+
+.placa {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  height: calc(var(--u) * 133);
+  list-style: none;
+  cursor: pointer;
+  color: #fff;
+  font-family: "Rye", serif;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform .15s ease, filter .15s ease;
+}
+.placa::-webkit-details-marker { display: none; }
+.placa::marker { content: ""; }
+
+.placa--alta {
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  width: calc(var(--u) * 1468);
+  height: calc(var(--u) * 285);
+  padding-bottom: calc(var(--u) * 26);
+  background: url("../img/placa-alta.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 5) rgba(0, 0, 0, .35));
+}
+.placa--alta .linha1 {
+  font-size: calc(var(--u) * 52 * var(--fb) * var(--escala, 1));
+  letter-spacing: -0.02em;
+}
+.placa--alta .linha2 {
+  padding-top: 0;
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 700;
+  text-transform: none;
+  font-size: calc(var(--u) * 60 * var(--fb) * var(--escala, 1));
+  color: #fbe9c8;
+}
+
+.placa:active { transform: translateY(calc(var(--u) * 4)); filter: brightness(.95); }
+.placa:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.placa span { padding-top: calc(var(--u) * 6); }
+.placa--alta span { padding-top: 0; }
+
+/* ---------- Papel ---------- */
+.papel {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--u) * 1409);
+  margin: calc(var(--u) * -63) auto 0;
+  padding: calc(var(--u) * 100) calc(var(--u) * 90) calc(var(--u) * 170);
+  text-align: center;
+  background-repeat: no-repeat;
+  background-position: top center, bottom center, 0 calc(var(--u) * 200);
+  background-size: 100% calc(var(--u) * 200), 100% calc(var(--u) * 240), 100% calc(100% - var(--u) * 440);
+}
+
+.papel--ficha    { background-image: url("../img/papel-ficha-topo.webp"),    url("../img/papel-ficha-base.webp"),    url("../img/papel-ficha-meio.webp"); }
+.papel--teatro   { background-image: url("../img/papel-teatro-topo.webp"),   url("../img/papel-teatro-base.webp"),   url("../img/papel-teatro-meio.webp"); }
+.papel--pequeno  { background-image: url("../img/papel-pequeno-topo.webp"),  url("../img/papel-pequeno-base.webp"),  url("../img/papel-grande-meio.webp"); /* meio do grande: o do pequeno tem emenda */ }
+.papel--grande   { background-image: url("../img/papel-grande-topo.webp"),   url("../img/papel-grande-base.webp"),   url("../img/papel-grande-meio.webp"); }
+
+.bloco[open] .papel { animation: abrir .35s ease-out; }
+@keyframes abrir {
+  from { opacity: 0; transform: translateY(calc(var(--u) * -40)); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloco[open] .papel { animation: none; }
+  .placa { transition: none; }
+}
+
+/* Responsável (Direção / Professora) */
+.rotulo {
+  display: block;
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(var(--u) * 48 * var(--fp));
+  line-height: calc(var(--u) * 60 * var(--fp));
+  color: var(--ocre);
+}
+.responsavel {
+  font-weight: 700;
+  font-size: calc(var(--u) * 56 * var(--fp));
+  line-height: calc(var(--u) * 60 * var(--fp));
+}
+.divisor {
+  width: calc(var(--u) * 1155);
+  height: max(1px, calc(var(--u) * 4));
+  margin: calc(var(--u) * 30) auto calc(var(--u) * 46);
+  border: 0;
+  background: var(--linha);
+}
+
+/* Listas */
+.itens { list-style: none; font-size: calc(var(--u) * 52 * var(--fp)); }
+.itens li + li { margin-top: calc(var(--u) * 31.7 * var(--fp)); } /* +10% e +20% */
+.itens--ficha { line-height: calc(var(--u) * 60 * var(--fp)); }
+.itens--ficha strong { display: block; font-weight: 700; }
+.itens--ficha span { display: block; }
+.itens--elenco { line-height: calc(var(--u) * 56 * var(--fp)); }
+.itens--elenco strong { display: block; font-weight: 700; }
+.itens--elenco em { display: block; font-style: italic; font-weight: 500; }
+.itens--nomes { font-weight: 700; line-height: calc(var(--u) * 56 * var(--fp)); }
+.itens--nomes li + li { margin-top: calc(var(--u) * 13.2 * var(--fp)); } /* +10% e +20% */
+/* Nomes longos quebram no meio, sem deixar uma palavra sozinha na linha de baixo */
+.itens li, .itens strong, .itens span, .itens em, .responsavel { text-wrap: balance; }
+
+/* ---------- Agradecimentos ---------- */
+.agradecimentos {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--u) * 1200);
+  margin: calc(var(--u) * 130) auto 0;
+  padding-bottom: calc(var(--u) * 540);
+  text-align: center;
+  font-size: calc(var(--u) * 48 * var(--f));
+  line-height: calc(var(--u) * 56 * var(--f));
+}
+.agradecimentos h2 {
+  font-family: "Rye", serif;
+  font-weight: 400;
+  font-size: calc(var(--u) * 54 * var(--f));
+  line-height: calc(var(--u) * 56 * var(--f));
+  color: var(--ocre);
+}
+.agradecimentos p { margin-top: calc(var(--u) * 24 * var(--f)); text-wrap: pretty; }
+.agradecimentos .assinatura { font-weight: 700; }
+.agradecimentos .assinatura--nomes { font-size: calc(var(--u) * 52 * var(--f)); }
+
+.rodape-fundo {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: calc(var(--u) * 809);
+  background: url("../img/rodape.webp") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Cenário do rodapé: sempre colado na base da página, sobre o fundo. */
+.rodape-cenario {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: calc(var(--u) * 826);
+  background: url("../img/rodape-cenario.webp") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
